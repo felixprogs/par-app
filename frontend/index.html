@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c130d">
+<title>ПАР — кофе навынос</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- SVG SPRITE -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none;position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M3 8h13a4 4 0 0 1 0 8h-2"/><path d="M3 8v6a4 4 0 0 0 4 4h5a4 4 0 0 0 4-4V8H3z"/><path d="M7 3c-.5 1 .5 2 0 3M11 3c-.5 1 .5 2 0 3"/></symbol>
+    <symbol id="i-tea" viewBox="0 0 24 24"><path d="M4 9h13a3 3 0 0 1 0 6h-1"/><path d="M4 9v6a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V9H4z"/><path d="M8 2v3M12 2v3"/></symbol>
+    <symbol id="i-croissant" viewBox="0 0 24 24"><path d="M3 17l4-4 5 5 4-4 5 5"/><path d="M3 17c2 2 5 3 8 3s6-1 8-3"/><path d="M7 13c1-3 3-5 5-6 3-1 6 0 8 2"/></symbol>
+    <symbol id="i-sandwich" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M3 12h18M6 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1L12 2z"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1-3s-1 3 1 3 2-2 2-4-1-4 1-6z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 15c1-1 2.5-1.5 4-1.5s3 .5 4 1.5"/><circle cx="9" cy="10" r=".5" class="ico-fill"/><circle cx="15" cy="10" r=".5" class="ico-fill"/></symbol>
+  </defs>
+</svg>
+<div class="toasts" id="toasts"></div>
+<header>
+  <div class="top-row">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg class="steam" viewBox="0 0 32 18">
+          <path d="M8 16 C 6 12, 10 10, 8 6"/>
+          <path d="M16 16 C 14 12, 18 10, 16 6"/>
+          <path d="M24 16 C 22 12, 26 10, 24 6"/>
+        </svg>
+        <svg class="ico" style="font-size:22px"><use href="#i-coffee"/></svg>
+      </div>
+      <div class="brand-text">
+        <h1>ПАР</h1>
+        <div class="sub">Coffee · Takeaway</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="icon-btn" id="favBtn" title="Избранное" aria-label="Избранное">
+        <svg class="ico"><use href="#i-star"/></svg>
+      </button>
+      <button class="icon-btn" id="historyBtn" title="Мои заказы" aria-label="Мои заказы">
+        <svg class="ico"><use href="#i-receipt"/></svg>
+        <span class="dot" id="historyDot"></span>
+      </button>
+    </div>
+  </div>
+  <p class="tagline">Кофе и еда навынос. Забери за пару минут — без очередей.</p>
+</header>
+<div class="chips-wrap">
+  <div class="chips" id="chips"></div>
+</div>
+<main id="menu"></main>
+<div class="cart-bar" id="cartBar">
+  <div>
+    <div class="info" id="cartInfo">0 позиций</div>
+    <div class="total" id="cartTotal">0.00 BYN</div>
+  </div>
+  <button class="cta" id="openSheet">
+    Оформить <svg class="ico"><use href="#i-arrow-right"/></svg>
+  </button>
+</div>
+<div class="sheet-backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet"><span class="sheet-handle"></span><div id="sheetContent"></div></div>
+<script src="app.js"></script>
+</body>
+</html>
